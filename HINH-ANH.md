@@ -16,8 +16,11 @@
 | Logo header/footer | `assets/logo-lixi88.webp` | logo.png |
 | Icon/favicon | `assets/favicon-*.png`, `icon-*.png`, `apple-touch-icon.png` | down-logo.png |
 | Ảnh chia sẻ link | `assets/og-image.jpg` (1200×630) | cắt từ banner PC |
-| 3 banner đăng nhập cố định | `assets/login-{1,2,3}.webp` | tạo mới |
+| Banner ưu đãi trong suốt (bấm được) | `promo-100k-*`, `promo-88k-*`, `promo-rut-*` | promo-100k.png, promo-88k.png, promo-rut.png (đã tách nền trắng) |
+| Banner ưu đãi lớn | `promo-uu-dai-*` | promo-uu-dai.png |
 
 Muốn đổi ảnh: sửa ảnh gốc rồi nhờ resize lại, hoặc chép file mới đè cùng tên, sau đó upload lại `assets/`.
 
 Chưa dùng (cố ý): huy hiệu "Bộ Công Thương", "NCSC tín nhiệm mạng" (chỉ đưa lên khi Lixi88 thật sự có chứng nhận), banner mang tên SODO66, dải logo ngân hàng/hãng game.
+
+Ảnh `Quảng cáo J88 với thỏ thần tài và QR code.png` mang thương hiệu J88 nên không dùng.
