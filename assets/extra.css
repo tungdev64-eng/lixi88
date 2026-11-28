@@ -1,0 +1,79 @@
+/* Phần bổ sung cho giao diện Flatsome: CTA đăng ký/đăng nhập, banner dưới, thành phần trang con */
+body { background: #330000; font-family: Roboto, "Segoe UI", system-ui, Arial, sans-serif; padding-bottom: 70px; }
+.skip-link:focus { background: #fff; color: #000; }
+
+/* CTA đăng ký + 3 nút đăng nhập (trang chủ) */
+.lx-cta { padding: 6px 0 4px; }
+.lx-cta .button { margin: 0; }
+.lx-cta .lx-reg { height: auto; min-height: 58px; padding: 0 46px; font-size: 24px; border-radius: 15px; display: inline-flex; text-transform: uppercase; }
+.lx-label { margin: 12px 0 10px; font-weight: 700; color: #dd3333; text-transform: uppercase; font-size: 14px; letter-spacing: .5px; }
+.lx-logins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 560px; margin: 0 auto 6px; }
+.lx-logins .button { height: auto; min-height: 44px; padding: 0 6px; font-size: 14px; border-radius: 15px; white-space: nowrap; text-transform: uppercase; }
+.cta-box { margin: 26px 0; padding: 24px 16px; text-align: center; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #440000, #b3000f 65%, #e3552b); }
+.cta-box h2, .cta-box h3 { color: #ffe066; margin-bottom: .4em; }
+.cta-box .lx-label { color: #ffe066; }
+
+/* Banner cố định phía dưới (3 nút đăng nhập) */
+.lx-bottom { position: fixed; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; width: min(100%, 1100px); padding: 0 10px; }
+.lx-bottom.is-hidden { display: none; }
+.lx-bottom__list { display: flex; gap: 8px; align-items: flex-end; }
+.lx-bottom__item { flex: 1 1 0; min-width: 0; }
+.lx-bottom__item a { display: block; line-height: 0; }
+.lx-bottom__item img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, .35); }
+.lx-bottom__close { position: absolute; right: 12px; top: -30px; width: 28px; height: 28px; padding: 0; line-height: 1; color: #fff; background: #222; border: 1px solid #fff; border-radius: 50%; font-size: 22px; cursor: pointer; }
+@media (min-width: 850px) { body { padding-bottom: 96px; } }
+
+/* Trang con */
+.crumbs { font-size: 14px; color: #666; padding: 0 0 8px; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.crumbs li { margin: 0; }
+.crumbs li + li::before { content: "›"; margin-right: 8px; color: #999; }
+.lead { font-size: 18px; color: #333; }
+.entry-content table { width: 100%; margin: 0 0 1.4em; font-size: 15px; }
+.entry-content th { background: #fdf0f0; color: #7a0c0c; width: 34%; text-align: left; }
+.entry-content th, .entry-content td { border: 1px solid #ddd; padding: 9px 12px; vertical-align: top; }
+.entry-content h2 { font-size: 1.6em; margin-top: 1.2em; }
+.entry-content h3 { font-size: 1.25em; margin-top: 1em; }
+.entry-content a { font-weight: 700; }
+.entry-content figure { text-align: center; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 1.4em; }
+.steps li { counter-increment: s; position: relative; border: 1px solid #e4e4e4; border-radius: 10px; padding: 14px 14px 14px 64px; margin-bottom: 10px; background: #fffdfd; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(180deg, #e11f26, #8e0b12); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.note { background: #fff8e1; border: 1px solid #ffe08a; border-left: 5px solid #ffb300; border-radius: 8px; padding: 12px 16px; margin: 0 0 1.2em; font-size: 15px; }
+.note.warn { background: #fdecec; border-color: #f4b6b6; border-left-color: #c4161c; }
+.textabc table { width: 100%; }
+.textabc th { background: #fdf0f0; color: #7a0c0c; width: 34%; text-align: left; }
+.textabc th, .textabc td { border: 1px solid #ddd; padding: 9px 12px; }
+.textabc figure { text-align: center; }
+.post-item .box-text-inner h5 { font-size: 16px; }
+
+/* Footer */
+.lx-gamble { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: #fff; font-weight: 900; font-size: 20px; line-height: 1; }
+.lx-18 { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; background: #1a1a1a; }
+.footer-wrapper a { color: #fff; }
+.footer-wrapper a:hover { color: #eeee22; }
+
+/* Nền footer theo mẫu (đỏ sẫm) */
+.footer-wrapper .section.dark .section-bg { background-color: #440000; }
+.footer-wrapper .absolute-footer { background-color: #330000; color: #f0dada; }
+.footer-wrapper .section.dark { background-color: #440000; }
+
+/* Banner trang chủ: khung gọn trên máy tính, tràn mép trên điện thoại */
+.hero-row { padding-top: 14px; }
+.hero-banner { border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(0, 0, 0, .45); line-height: 0; }
+.hero-banner a, .hero-banner picture { display: block; }
+.hero-banner img { display: block; width: 100%; height: auto; aspect-ratio: 1783 / 882; }
+@media (max-width: 549px) {
+  .hero-row { padding-top: 0; }
+  .hero-row > .col { padding-bottom: 0; }
+  .hero-banner { border-radius: 0; box-shadow: none; }
+  .hero-banner img { aspect-ratio: 1 / 1; }
+}
+
+/* Ảnh dùng chung: không méo, không tràn */
+.box-blog-post .image-cover img, .entry-image img { width: 100%; height: auto; }
+.entry-image img { border-radius: 12px; aspect-ratio: 2 / 1; object-fit: cover; }
+.img-inner img { border-radius: 14px; }
+
+/* Logo thật (đỏ/cam) đặt trên nền sáng để rõ nét trên header tối */
+#logo img.header-logo, .ux-logo-image { background: #fff; border-radius: 10px; padding: 4px 10px; box-sizing: content-box; }

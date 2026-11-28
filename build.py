@@ -58,15 +58,19 @@ def url(path):
     return SITE + path
 
 
-# ---------------------------------------------------------------- reusable blocks
+# ---------------------------------------------------------------- reusable blocks (Flatsome markup)
+TH = "/assets/theme"
+TODAY_D = datetime.date.today()
+
+
 def cta(label="Link vào Lixi88", reg_text="Đăng ký +88K", glow=True):
-    return tok(f"""<div class="cta">
-  <a class="btn btn-gold btn-xl{' glow' if glow else ''}" href="[[REG]]" [[EXT]]>{reg_text}</a>
-  <p class="label">{label}</p>
-  <div class="logins">
-    <a class="btn" href="[[L1]]" [[EXT]]>Đăng nhập 1</a>
-    <a class="btn" href="[[L2]]" [[EXT]]>Đăng nhập 2</a>
-    <a class="btn" href="[[L3]]" [[EXT]]>Đăng nhập 3</a>
+    return tok(f"""<div class="lx-cta text-center">
+  <a class="button success is-xlarge lx-reg" href="[[REG]]" [[EXT]]><span>{reg_text}</span></a>
+  <p class="lx-label">{label}</p>
+  <div class="lx-logins">
+    <a class="button success is-large" href="[[L1]]" [[EXT]]><span>Đăng nhập 1</span></a>
+    <a class="button success is-large" href="[[L2]]" [[EXT]]><span>Đăng nhập 2</span></a>
+    <a class="button success is-large" href="[[L3]]" [[EXT]]><span>Đăng nhập 3</span></a>
   </div>
 </div>""")
 
@@ -75,44 +79,102 @@ def cta_box(title, text):
     return f'<div class="cta-box"><h2>{title}</h2><p>{text}</p>{cta(label="Hoặc chọn link đăng nhập")}</div>'
 
 
-def related(exclude):
-    items = [
-        ("about", "🏆", "Giới thiệu Lixi88", "Tổng quan nhà cái, dịch vụ chính và thế mạnh xổ số 3 miền."),
-        ("register", "📝", "Hướng dẫn đăng ký", "Đăng ký tài khoản đơn giản, nhận hỗ trợ trực tiếp từ admin."),
-        ("deposit", "💰", "Hướng dẫn nạp tiền", "Các bước nạp an toàn và ưu đãi tặng 15% tiền nạp."),
-        ("withdraw", "💸", "Hướng dẫn rút tiền", "Quy trình rút tiền nhanh gọn, rõ ràng từng bước."),
-        ("contact", "🎧", "Liên hệ Lixi88", "Nhận hỗ trợ trực tiếp từ admin khi cần tra soát."),
-    ]
+# ---- ảnh responsive: /assets/img/<tên>-<rộng>.webp (tạo bởi script resize, xem HINH-ANH.md)
+IMG = {'hero-pc': (1783, 882, [640, 960, 1280, 1783]), 'hero-mb': (1254, 1254, [480, 750, 1254]), 'b-dang-ky': (1774, 887, [400, 800, 1200, 1774]), 'b-nap-dau': (1774, 887, [400, 800, 1200, 1774]), 'b-xo-so': (1774, 887, [400, 800, 1200, 1774]), 'b-ca-cao-boi': (1774, 887, [400, 800, 1200, 1774]), 'b-hero-pc': (1783, 882, [400, 800, 1200, 1783])}
+ALT = {
+    "b-dang-ky": "Khuyến mãi đăng ký Lixi88 nhận +188K cho người mới tham gia",
+    "b-nap-dau": "Khuyến mãi nạp đầu Lixi88 tặng thưởng đến 18.888.888 VND",
+    "b-ca-cao-boi": "Chơi bắn cá Lixi88 – top game săn cá hot nhất hiện nay",
+    "b-hero-pc": "Nhà cái Lixi88 mạnh về xổ số Bắc Trung Nam – khuyến mãi lớn, tặng 15% tiền nạp",
+    "b-xo-so": "Đánh giá xổ số Lixi88 – dự đoán minh bạch và an toàn",
+}
+
+
+def srcset(name):
+    w, h, ws = IMG[name]
+    return ", ".join(f"/assets/img/{name}-{x}.webp {x}w" for x in ws)
+
+
+def pic(name, sizes, alt, cls="", lazy=True, prio=False):
+    w, h, ws = IMG[name]
+    a = ' fetchpriority="high"' if prio else (' loading="lazy"' if lazy else "")
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="/assets/img/{name}-{ws[min(1, len(ws) - 1)]}.webp" srcset="{srcset(name)}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{esc(alt)}" decoding="async"{a}>')
+
+
+POST_ITEMS = [
+    ("register", "b-dang-ky", "Hướng dẫn đăng ký Lixi88 nhận +88K", "Các bước đăng ký tài khoản đơn giản, nhận hỗ trợ trực tiếp từ admin [...]"),
+    ("deposit", "b-nap-dau", "Hướng dẫn nạp tiền Lixi88 tặng 15%", "Các bước nạp an toàn, nhanh chóng cùng ưu đãi tặng 15% tiền nạp [...]"),
+    ("withdraw", "b-ca-cao-boi", "Hướng dẫn rút tiền Lixi88 nhanh gọn", "Quy trình rút tiền rõ ràng từng bước, hỗ trợ rút 100% [...]"),
+    ("about", "b-hero-pc", "Giới thiệu Lixi88 – nhà cái xổ số 3 miền", "Tổng quan nhà cái, dịch vụ chính và thế mạnh xổ số 3 miền [...]"),
+    ("contact", "b-xo-so", "Liên hệ Lixi88 – hỗ trợ trực tiếp từ admin", "Nhận hỗ trợ trực tiếp từ admin khi cần tra soát hoặc giải đáp [...]"),
+]
+POST_IMG = {k: img for k, img, *_ in POST_ITEMS}
+
+
+def badge(small="is-xsmall"):
+    return (f'<div class="badge absolute top post-date badge-outline"><div class="badge-inner">'
+            f'<span class="post-date-day">{TODAY_D.day:02d}</span><br><span class="post-date-month {small}">Th{TODAY_D.month}</span></div></div>')
+
+
+def post_cards(keys):
     out = []
-    for key, ico, title, desc in items:
-        if key == exclude:
+    for key, img, title, desc in POST_ITEMS:
+        if key not in keys:
             continue
+        p = PAGES[key]["path"]
         out.append(
-            f'<li><a class="card" href="{PAGES[key]["path"]}"><div class="thumb" aria-hidden="true">{ico}</div>'
-            f'<div class="body"><h3>{title}</h3><p>{desc}</p></div></a></li>'
+            f'<div class="col post-item"><div class="col-inner"><div class="box box-normal box-text-bottom box-blog-post has-hover">'
+            f'<div class="box-image"><div class="image-cover" style="padding-top:50%;">'
+            f'<a href="{p}" class="plain" aria-label="{esc(title)}">{pic(img, "(max-width: 849px) 92vw, 350px", ALT[img], "attachment-medium size-medium wp-post-image")}</a></div></div>'
+            f'<div class="box-text text-center"><div class="box-text-inner blog-post-inner"><h5 class="post-title is-large">'
+            f'<a href="{p}" class="plain">{title}</a></h5><div class="is-divider"></div><p class="from_the_blog_excerpt">{desc}</p></div></div>'
+            f'{badge()}</div></div></div>'
         )
-    return '<ul class="cards">' + "".join(out[:3]) + "</ul>"
+    return '<div class="row large-columns-3 medium-columns-1 small-columns-1">' + "".join(out) + '</div>'
+
+
+def related(exclude):
+    keys = [k for k in ("register", "deposit", "withdraw", "about", "contact") if k != exclude][:3]
+    return post_cards(keys)
 
 
 def faq_html(faqs):
-    return '<div class="faq">' + "".join(
-        f'<details><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>' for q, a in faqs
-    ) + "</div>"
+    items = []
+    for i, (q, a) in enumerate(faqs):
+        aid = f"accordion-{i + 1}"
+        items.append(
+            f'<div id="{aid}" class="accordion-item"><a id="{aid}-label" class="accordion-title plain" href="#accordion-item-{i + 1}" '
+            f'aria-expanded="false" aria-controls="{aid}-content"><button class="toggle" aria-label="Toggle"><i class="icon-angle-down"></i></button>'
+            f'<span>{q}</span></a><div id="{aid}-content" class="accordion-inner" aria-labelledby="{aid}-label"><p>{a}</p></div></div>'
+        )
+    return '<div class="accordion">' + "".join(items) + '</div>'
 
 
-def stitle(text):
-    return f'<h2 class="stitle"><span>{text}</span></h2>'
+def stitle(text, tag="h2"):
+    return (f'<div class="container section-title-container"><{tag} class="section-title section-title-center"><b></b>'
+            f'<span class="section-title-main">{text}</span><b></b></{tag}></div>')
 
 
 # ---------------------------------------------------------------- layout
 def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None, is_home=False, noindex=False):
     path = PAGES[key]["path"] if key in PAGES else "/404.html"
     canon = url(path)
-    nav = "".join(
-        f'<li><a href="{p["path"]}"{" aria-current=\"page\"" if k == key else ""}>{p["nav"]}</a></li>' for k, p in PAGES.items()
-    )
-    foot_nav = "".join(f'<li><a href="{p["path"]}">{p["nav"] if k != "home" else "Trang chủ Lixi88"}</a></li>' for k, p in PAGES.items())
     robots = "noindex, follow" if noindex else "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+
+    def nav_items(cls_li="", sidebar=False):
+        out = []
+        for k, p in PAGES.items():
+            active = " active current-menu-item" if k == key else ""
+            if sidebar:
+                out.append(f'<li class="menu-item{active}"><a href="{p["path"]}"{" aria-current=\"page\"" if k == key else ""}>{p["nav"]}</a></li>')
+            else:
+                out.append(
+                    f'<li class="menu-item menu-item-design-default{active}"><a href="{p["path"]}" class="nav-top-link"'
+                    f'{" aria-current=\"page\"" if k == key else ""}>{p["nav"]}</a></li>'
+                )
+        return "".join(out)
 
     graph = [
         {"@type": "Organization", "@id": url("/#organization"), "name": BRAND, "url": url("/"),
@@ -135,21 +197,26 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
     preload = ""
-    banner = ""
     if is_home:
         preload = (
-            '<link rel="preload" as="image" href="/assets/banner-mb.webp" type="image/webp" media="(max-width: 549px)" fetchpriority="high">\n'
-            '<link rel="preload" as="image" href="/assets/banner-pc.webp" type="image/webp" media="(min-width: 550px)" fetchpriority="high">\n'
+            f'<link rel="preload" as="image" imagesrcset="{srcset("hero-mb")}" imagesizes="100vw" type="image/webp" media="(max-width: 549px)" fetchpriority="high">\n'
+            f'<link rel="preload" as="image" imagesrcset="{srcset("hero-pc")}" imagesizes="(max-width: 1100px) 100vw, 1080px" type="image/webp" media="(min-width: 550px)" fetchpriority="high">\n'
         )
-        banner = tok(f"""<a class="banner" href="[[REG]]" [[EXT]] aria-label="Đăng ký Lixi88 nhận +88K">
-  <picture>
-    <source media="(max-width: 549px)" srcset="/assets/banner-mb.webp" width="1024" height="768">
-    <img src="/assets/banner-pc.webp" width="1920" height="550" alt="Banner Lixi88 - Đăng ký +88K, tặng 15% tiền nạp, xổ số 3 miền" fetchpriority="high" decoding="async">
-  </picture>
-</a>""")
+
+    hdr_btns = (
+        f'<li class="html header-button-1"><div class="header-button"><a rel="nofollow sponsored noopener" target="_blank" href="{REG}" '
+        f'class="button success is-large" style="border-radius:15px;"><span>Đăng Ký +88K</span></a></div></li>'
+        f'<li class="html header-button-2"><div class="header-button"><a rel="nofollow sponsored noopener" target="_blank" href="{LOGINS[0]}" '
+        f'class="button success is-large" style="border-radius:15px;"><span>Đăng Nhập</span></a></div></li>'
+    )
+    foot_links = "".join(
+        f'<div class="ux-menu-link flex menu-item"><a class="ux-menu-link__link flex" href="{p["path"]}"><span class="ux-menu-link__text">'
+        f'{p["nav"] if k != "home" else "Trang chủ Lixi88"}</span></a></div>' for k, p in PAGES.items()
+    )
+    logo_img = f'<img width="736" height="184" src="/assets/logo-lixi88.webp" class="header_logo header-logo" alt="{BRAND} - Chơi dễ, trúng nhanh">'
 
     return f"""<!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="loading-site no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -178,61 +245,96 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-{preload}<link rel="preload" as="style" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/style.css">
+{preload}<link rel="preload" href="/assets/fonts/roboto-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{TH}/css/flatsome.css">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="{TH}/css/custom.css">
+<link rel="stylesheet" href="/assets/extra.css">
 <script type="application/ld+json">{ld}</script>
 </head>
-<body>
-<a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
-<header class="hdr">
-  <div class="wrap hdr-main">
-    <button class="burger" type="button" aria-label="Mở menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="logo" href="/" title="{BRAND} - Trang chủ"><img src="/assets/logo.png" width="239" height="76" alt="{BRAND} - Chơi dễ, trúng nhanh"></a>
-    <div class="hdr-btns">
-      <a class="btn" href="{REG}" {EXT}>Đăng ký +88K</a>
-      <a class="btn btn-login" href="{LOGINS[0]}" {EXT}>Đăng nhập</a>
-    </div>
+<body class="{'home ' if is_home else ''}page wp-theme-flatsome full-width lightbox nav-dropdown-has-arrow nav-dropdown-has-shadow nav-dropdown-has-border">
+<a class="skip-link screen-reader-text" href="#main">Bỏ qua, đến nội dung chính</a>
+<div id="wrapper">
+<header id="header" class="header has-sticky sticky-jump">
+ <div class="header-wrapper">
+  <div id="masthead" class="header-main">
+   <div class="header-inner flex-row container logo-left medium-logo-center" role="navigation">
+    <div id="logo" class="flex-col logo"><a href="/" title="{BRAND} - Trang chủ" rel="home">{logo_img}</a></div>
+    <div class="flex-col show-for-medium flex-left"><ul class="mobile-nav nav nav-left"><li class="nav-icon has-icon"><a href="#" data-open="#main-menu" data-pos="left" data-bg="main-menu-overlay" data-color="" class="is-small" aria-label="Menu" aria-controls="main-menu" aria-expanded="false"><i class="icon-menu"></i></a></li></ul></div>
+    <div class="flex-col hide-for-medium flex-left flex-grow"><ul class="header-nav header-nav-main nav nav-left nav-uppercase"></ul></div>
+    <div class="flex-col hide-for-medium flex-right"><ul class="header-nav header-nav-main nav nav-right nav-uppercase">{hdr_btns}</ul></div>
+    <div class="flex-col show-for-medium flex-right"><ul class="mobile-nav nav nav-right"></ul></div>
+   </div>
+   <div class="container"><div class="top-divider full-width"></div></div>
   </div>
-  <nav class="nav" id="menu" aria-label="Menu chính">
-    <div class="nav-head"><span>Menu {BRAND}</span><button class="nav-close" type="button" aria-label="Đóng menu">&times;</button></div>
-    <ul>{nav}</ul>
-  </nav>
+  <div id="wide-nav" class="header-bottom wide-nav nav-dark flex-has-center">
+   <div class="flex-row container">
+    <div class="flex-col hide-for-medium flex-center"><ul class="nav header-nav header-bottom-nav nav-center nav-divided nav-size-large nav-spacing-medium nav-uppercase">{nav_items()}</ul></div>
+    <div class="flex-col show-for-medium flex-grow"><ul class="nav header-bottom-nav nav-center mobile-nav nav-divided nav-size-large nav-spacing-medium nav-uppercase">{hdr_btns}</ul></div>
+   </div>
+  </div>
+  <div class="header-bg-container fill"><div class="header-bg-image fill"></div><div class="header-bg-color fill"></div></div>
+ </div>
 </header>
-<div class="overlay"></div>
-<main id="main">
-{banner}
+<main id="main" class="">
 {body}
 </main>
-<footer class="ftr">
-  <div class="wrap">
-    <div class="ftr-grid">
-      <div>
-        <a class="logo" href="/" title="{BRAND}"><img src="/assets/logo.png" width="239" height="76" alt="{BRAND}" loading="lazy"></a>
-        <p><strong>{BRAND}</strong> – nhà cái cá cược trực tuyến mạnh về xổ số Bắc – Trung – Nam. Giao diện đơn giản, khuyến mãi lớn, nạp rút nhanh. Website này giới thiệu thông tin và các link truy cập {BRAND}.</p>
-      </div>
-      <div>
-        <h2>Chuyên mục</h2>
-        <ul>{foot_nav}</ul>
-      </div>
-      <div>
-        <h2>Link vào {BRAND}</h2>
-        <ul>
-          <li><a href="{REG}" {EXT}>Đăng ký +88K</a></li>
-          <li><a href="{LOGINS[0]}" {EXT}>Đăng nhập 1</a></li>
-          <li><a href="{LOGINS[1]}" {EXT}>Đăng nhập 2</a></li>
-          <li><a href="{LOGINS[2]}" {EXT}>Đăng nhập 3</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="warn18"><strong>⚠️ CẢNH BÁO 18+:</strong> Cá cược trực tuyến chỉ dành cho người từ 18 tuổi trở lên và phải tuân thủ pháp luật hiện hành. Hãy xem cá cược là hình thức giải trí, chủ động kiểm soát ngân sách và thời gian chơi, không vay mượn để cá cược và không cố gỡ khi thua. Chơi có trách nhiệm – Giải trí an toàn.</div>
-    <p class="copy">© {YEAR} {BRAND}. Mọi quyền được bảo lưu.</p>
+<footer id="footer" class="footer-wrapper">
+ <section class="section dark" id="section_footer">
+  <div class="bg section-bg fill bg-fill bg-loaded"></div>
+  <div class="section-content relative">
+   <div class="row">
+    <div class="col medium-4 small-12 large-4"><div class="col-inner text-center"><div class="ux-logo has-hover align-middle ux_logo inline-block" style="max-width:100%!important;width:397.5px!important"><a class="ux-logo-link block image-zoom" href="/" title="{BRAND}" style="padding:15px;"><img src="/assets/logo-lixi88.webp" width="736" height="184" alt="{BRAND}" class="ux-logo-image block" style="height:100px;width:auto;margin:0 auto;" loading="lazy"></a></div></div></div>
+    <div class="col medium-6 small-12 large-6"><div class="col-inner"><p><a href="/"><strong>{BRAND}</strong></a> là nhà cái cá cược trực tuyến mạnh về xổ số Bắc – Trung – Nam, bên cạnh tài xỉu, thể thao, casino live, bắn cá và đá gà. Giao diện đơn giản, khuyến mãi lớn, nạp rút nhanh. Website này giới thiệu thông tin và các link truy cập {BRAND}.</p></div></div>
+   </div>
+   <div class="row">
+    <div class="col medium-4 small-12 large-4"><div class="col-inner">
+     <div class="ux-menu stack stack-col justify-start ux-menu--divider-solid"><div class="ux-menu-title flex">VỀ CHÚNG TÔI</div>{foot_links}</div>
+     <div class="lx-gamble"><span class="lx-18">18+</span><span>GAMBLE<br>RESPONSIBLY</span></div>
+    </div></div>
+    <div class="col medium-4 small-12 large-4"><div class="col-inner"><div class="text">
+     <h3><strong>TIN TỨC NHÀ CÁI</strong></h3>
+     <ul>
+      <li><strong><a href="{PAGES['register']['path']}">Đăng ký +88K</a></strong></li>
+      <li><strong><a href="{PAGES['deposit']['path']}">Nạp tiền tặng 15%</a></strong></li>
+      <li><strong><a href="{PAGES['withdraw']['path']}">Hướng dẫn rút tiền</a></strong></li>
+      <li><strong><a href="{PAGES['about']['path']}">Giới thiệu {BRAND}</a></strong></li>
+     </ul></div></div></div>
+    <div class="col medium-4 small-12 large-4"><div class="col-inner"><div class="text">
+     <h3><strong>THÔNG TIN LIÊN HỆ</strong></h3>
+     <ul>
+      <li>Brand: {BRAND}</li>
+      <li>Website: <a href="{SITE}/">{SITE}/</a></li>
+      <li>Đăng ký: <a href="{REG}" {EXT}>Đăng ký +88K</a></li>
+      <li>Đăng nhập: <a href="{LOGINS[0]}" {EXT}>Link 1</a> · <a href="{LOGINS[1]}" {EXT}>Link 2</a> · <a href="{LOGINS[2]}" {EXT}>Link 3</a></li>
+     </ul></div></div></div>
+   </div>
   </div>
+ </section>
+ <div class="absolute-footer dark medium-text-center text-center"><div class="container clearfix"><div class="footer-primary pull-left"><div class="copyright-footer">
+  Copyright {YEAR} © <strong>{BRAND} Trang Chủ Chính Thức</strong><br><span class="responsible-gaming"><strong>18+</strong> Nội dung chỉ dành cho người từ 18 tuổi trở lên. Chơi có trách nhiệm – hãy đặt giới hạn thời gian và ngân sách, dừng lại khi không còn là giải trí.</span>
+ </div></div></div></div>
+ <a href="#top" class="back-to-top button icon invert plain fixed bottom z-1 is-outline hide-for-medium circle" id="top-link" aria-label="Lên đầu trang"><i class="icon-angle-up"></i></a>
 </footer>
-<div class="fixbar" role="complementary" aria-label="Đăng ký nhanh">
-  <button class="fixbar-x" type="button" aria-label="Đóng thanh đăng ký">&times;</button>
-  <a class="btn btn-gold" href="{REG}" {EXT}>Đăng ký +88K</a>
-  <a class="btn" href="{LOGINS[0]}" {EXT}>Đăng nhập</a>
 </div>
+<div id="main-menu" class="mobile-sidebar no-scrollbar mfp-hide">
+ <div class="sidebar-menu no-scrollbar">
+  <ul class="nav nav-sidebar nav-vertical nav-uppercase" data-tab="1">{nav_items(sidebar=True)}</ul>
+ </div>
+</div>
+<aside id="lx-bottom" class="lx-bottom" role="complementary" aria-label="Đăng nhập nhanh">
+ <div class="lx-bottom__list">
+  <div class="lx-bottom__item"><a href="{LOGINS[0]}" {EXT} aria-label="Đăng nhập Lixi88 - link 1"><img src="/assets/login-1.webp" width="600" height="150" alt="Đăng nhập Lixi88 - link 1" loading="lazy"></a></div>
+  <div class="lx-bottom__item"><a href="{LOGINS[1]}" {EXT} aria-label="Đăng nhập Lixi88 - link 2"><img src="/assets/login-2.webp" width="600" height="150" alt="Đăng nhập Lixi88 - link 2" loading="lazy"></a></div>
+  <div class="lx-bottom__item"><a href="{LOGINS[2]}" {EXT} aria-label="Đăng nhập Lixi88 - link 3"><img src="/assets/login-3.webp" width="600" height="150" alt="Đăng nhập Lixi88 - link 3" loading="lazy"></a></div>
+ </div>
+ <button type="button" class="lx-bottom__close" aria-label="Đóng banner">&times;</button>
+</aside>
+<script src="{TH}/js/jquery.min.js"></script>
+<script src="{TH}/js/jquery-migrate.min.js"></script>
+<script src="{TH}/js/hoverIntent.min.js"></script>
+<script>var flatsomeVars={{"theme":{{"version":"3.17.1"}},"ajaxurl":"","rtl":"","sticky_height":"70","stickyHeaderHeight":"0","scrollPaddingTop":"0","assets_url":"{TH}/","lightbox":{{"close_markup":"<button title=\\"%title%\\" type=\\"button\\" class=\\"mfp-close\\"><svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"28\\" height=\\"28\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\"><line x1=\\"18\\" y1=\\"6\\" x2=\\"6\\" y2=\\"18\\"></line><line x1=\\"6\\" y1=\\"6\\" x2=\\"18\\" y2=\\"18\\"></line></svg></button>","close_btn_inside":false}},"user":{{"can_edit_pages":false}},"i18n":{{"mainMenu":"Menu","toggleButton":"Toggle"}},"options":{{}}}};</script>
+<script src="{TH}/js/flatsome.js"></script>
 <script src="/assets/script.js" defer></script>
 </body>
 </html>
@@ -247,15 +349,24 @@ def write(rel, content):
 
 
 def inner(key, h1, lead, content, crumb_name, extra=None):
-    body = f"""<div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trang chủ</a></li><li><span aria-current="page">{crumb_name}</span></li></ol></nav>
-  <article class="post prose">
-    <h1>{h1}</h1>
+    body = f"""<div id="content" class="blog-wrapper blog-single page-wrapper">
+ <div class="row align-center"><div class="large-10 col">
+  <article class="post type-post status-publish format-standard has-post-thumbnail hentry"><div class="article-inner">
+   <header class="entry-header">
+    <div class="entry-header-text entry-header-text-top text-center"><h1 class="entry-title">{h1}</h1><div class="entry-divider is-divider small"></div></div>
+    <div class="entry-image relative">{pic(POST_IMG[key], "(max-width: 849px) 100vw, 880px", h1, "attachment-large size-large wp-post-image", prio=True)}{badge("is-small")}</div>
+   </header>
+   <div class="entry-content single-page">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trang chủ</a></li><li><span aria-current="page">{crumb_name}</span></li></ol></nav>
     <p class="lead">{lead}</p>
     {content}
-  </article>
+   </div>
+  </div></article>
+ </div></div>
+ <div class="row"><div class="col small-12 large-12"><div class="col-inner">
   {stitle("Xem thêm về Lixi88")}
   {related(key)}
+ </div></div></div>
 </div>"""
     return tok(body)
 
@@ -367,31 +478,40 @@ HOME_ARTICLE = tok("""
 HOME_TITLE = "LIXI88 | Đăng Ký +88K – Link Đăng Nhập Lixi88 Mới Nhất 2026"
 HOME_DESC = "Lixi88 – nhà cái mạnh về xổ số 3 miền Bắc Trung Nam, tặng 15% tiền nạp, nạp rút nhanh. Đăng ký +88K và cập nhật link đăng nhập Lixi88 mới nhất."
 
-home_body = f"""
-<div class="wrap">
+def tile(img, alt, lazy=True):
+    return (f'<div class="col medium-2 small-4 large-2"><div class="col-inner"><div class="img has-hover x md-x lg-x y md-y lg-y"><div class="img-inner image-zoom dark">'
+            f'<a href="{PAGES['about']['path']}#dich-vu" aria-label="{alt}"><img{' loading="lazy"' if lazy else ''} decoding="async" width="480" height="480" '
+            f'src="/assets/img/tile-{img}-240.webp" srcset="/assets/img/tile-{img}-240.webp 240w, /assets/img/tile-{img}-480.webp 480w" '
+            f'sizes="(max-width: 549px) 30vw, 170px" class="attachment-original size-original" alt="{alt}"></a>'
+            f'</div></div></div></div>')
+
+
+home_body = tok(f"""<div id="content" role="main" class="content-area">
+ <div class="row hero-row"><div class="col small-12 large-12"><div class="col-inner"><div class="hero-banner"><a href="[[REG]]" [[EXT]] aria-label="Đăng ký Lixi88 nhận +88K"><picture>
+  <source media="(max-width: 549px)" type="image/webp" srcset="{srcset("hero-mb")}" sizes="100vw" width="1254" height="1254">
+  <img fetchpriority="high" decoding="async" width="1783" height="882" src="/assets/img/hero-pc-1280.webp" srcset="{srcset("hero-pc")}" sizes="(max-width: 1100px) 100vw, 1080px" alt="Banner Lixi88 – nhà cái mạnh về xổ số Bắc Trung Nam, khuyến mãi lớn, tặng 15% tiền nạp, đăng ký +88K">
+ </picture></a></div></div></div></div>
+ <div class="gap-element clearfix" style="display:block; height:auto;"></div>
+ <div class="row"><div class="col small-12 large-12"><div class="col-inner">
   {cta(label="Link đăng nhập Lixi88")}
-  <ul class="tiles">
-    <li><a class="tile" href="{PAGES['about']['path']}#dich-vu"><i aria-hidden="true">🎟️</i>Xổ số 3 miền</a></li>
-    <li><a class="tile" href="{PAGES['about']['path']}#dich-vu"><i aria-hidden="true">🎲</i>Tài xỉu</a></li>
-    <li><a class="tile" href="{PAGES['about']['path']}#dich-vu"><i aria-hidden="true">⚽</i>Thể thao</a></li>
-    <li><a class="tile" href="{PAGES['about']['path']}#dich-vu"><i aria-hidden="true">🎰</i>Casino live</a></li>
-    <li><a class="tile" href="{PAGES['about']['path']}#dich-vu"><i aria-hidden="true">🐟</i>Bắn cá</a></li>
-    <li><a class="tile" href="{PAGES['about']['path']}#dich-vu"><i aria-hidden="true">🐓</i>Đá gà</a></li>
-  </ul>
-  <h1 class="stitle"><span>LIXI88 | Top nhà cái uy tín hàng đầu Việt Nam | Đăng ký +88K</span></h1>
-  <div class="textabc" tabindex="0" role="region" aria-label="Thông tin chi tiết về Lixi88">{HOME_ARTICLE}</div>
-  {stitle("FAQ - Các câu hỏi thường gặp về Lixi88")}
-  {tok(faq_html(HOME_FAQ))}
-  {stitle("Chuyên mục Lixi88")}
-  <ul class="cards">
-    <li><a class="card" href="{PAGES['about']['path']}"><div class="thumb" aria-hidden="true">🏆</div><div class="body"><h3>Giới thiệu Lixi88</h3><p>Tổng quan nhà cái, dịch vụ chính và thế mạnh xổ số 3 miền.</p></div></a></li>
-    <li><a class="card" href="{PAGES['register']['path']}"><div class="thumb" aria-hidden="true">📝</div><div class="body"><h3>Hướng dẫn đăng ký</h3><p>Đăng ký tài khoản đơn giản, nhận hỗ trợ trực tiếp từ admin.</p></div></a></li>
-    <li><a class="card" href="{PAGES['deposit']['path']}"><div class="thumb" aria-hidden="true">💰</div><div class="body"><h3>Hướng dẫn nạp tiền</h3><p>Các bước nạp an toàn và ưu đãi tặng 15% tiền nạp.</p></div></a></li>
-    <li><a class="card" href="{PAGES['withdraw']['path']}"><div class="thumb" aria-hidden="true">💸</div><div class="body"><h3>Hướng dẫn rút tiền</h3><p>Quy trình rút tiền nhanh gọn, rõ ràng từng bước.</p></div></a></li>
-    <li><a class="card" href="{PAGES['contact']['path']}"><div class="thumb" aria-hidden="true">🎧</div><div class="body"><h3>Liên hệ Lixi88</h3><p>Nhận hỗ trợ trực tiếp từ admin khi cần tra soát.</p></div></a></li>
-  </ul>
-</div>
-"""
+  <div class="row">
+   {tile("xo-so", "Xổ số 3 miền Lixi88", False)}{tile("tai-xiu", "Tài xỉu Lixi88")}{tile("xoc-dia", "Xóc đĩa Lixi88")}{tile("bau-cua", "Bầu cua Lixi88")}{tile("ban-ca", "Bắn cá Lixi88")}{tile("mini-game", "Mini game Lixi88")}
+  </div>
+  <div class="container section-title-container"><h1 class="section-title section-title-center"><b></b><span class="section-title-main">LIXI88 | Top nhà cái uy tín hàng đầu Việt Nam | Đăng ký +88K</span><b></b></h1></div>
+ </div></div></div>
+ <div class="row"><div class="col textabc small-12 large-12" tabindex="0" role="region" aria-label="Thông tin chi tiết về Lixi88"><div class="col-inner">{HOME_ARTICLE}</div></div></div>
+ <section class="section" id="section_faq" style="padding-top:30px;padding-bottom:30px;">
+  <div class="bg section-bg fill bg-fill bg-loaded"></div>
+  <div class="section-content relative">
+   {stitle("FAQ - Các câu hỏi thường gặp về Lixi88")}
+   <div class="row"><div class="col small-12 large-12"><div class="col-inner">{faq_html(HOME_FAQ)}</div></div></div>
+  </div>
+ </section>
+ <div class="row"><div class="col small-12 large-12"><div class="col-inner">
+  {stitle("Bài viết mới nhất")}
+  {post_cards(("register", "deposit", "withdraw"))}
+ </div></div></div>
+</div>""")
 
 def plain(t):
     t = re.sub(r"<[^>]+>", "", html.unescape(tok(t)))
@@ -625,11 +745,19 @@ write("404.html", layout("home", "Không tìm thấy trang | Lixi88", "Trang kh�
     f'<link rel="canonical" href="{url("/")}">', ""))
 
 # ================================================================= sitemap / robots / headers
+SM_IMG = {"home": ["hero-pc-1783", "hero-mb-1254"], "register": ["b-dang-ky-1774"], "deposit": ["b-nap-dau-1774"],
+          "withdraw": ["b-ca-cao-boi-1774"], "about": ["b-hero-pc-1783"], "contact": ["b-xo-so-1774"]}
+
+
+def sm_imgs(k):
+    return "".join(f"    <image:image><image:loc>{url('/assets/img/' + n + '.webp')}</image:loc></image:image>\n" for n in SM_IMG.get(k, []))
+
+
 urls = "".join(
-    f"  <url>\n    <loc>{url(p['path'])}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{'daily' if k == 'home' else 'weekly'}</changefreq>\n    <priority>{'1.0' if k == 'home' else '0.8'}</priority>\n  </url>\n"
+    f"  <url>\n    <loc>{url(p['path'])}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{'daily' if k == 'home' else 'weekly'}</changefreq>\n    <priority>{'1.0' if k == 'home' else '0.8'}</priority>\n{sm_imgs(k)}  </url>\n"
     for k, p in PAGES.items()
 )
-write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n')
 write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {url('/sitemap.xml')}\n")
 write("_headers", """/*
   X-Content-Type-Options: nosniff

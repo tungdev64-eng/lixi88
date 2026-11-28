@@ -1,0 +1,7 @@
+/* Self-hosted fonts (no third-party requests) */
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/roboto-400.ttf) format("truetype"); }
+@font-face { font-family: Roboto; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/roboto-700.ttf) format("truetype"); }
+@font-face {
+  font-family: "fl-icons"; font-display: block;
+  src: url(/assets/theme/css/icons/fl-icons.woff2) format("woff2"), url(/assets/theme/css/icons/fl-icons.woff) format("woff"), url(/assets/theme/css/icons/fl-icons.ttf) format("truetype");
+}
