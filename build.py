@@ -22,8 +22,9 @@ NOINDEX_ALL = bool(os.environ.get("NOINDEX_ALL"))  # bản xem thử cho khách:
 # =========================== CONFIG ===========================
 SITE = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SITE_URL", "https://lixiblog.com")).rstrip("/")
 BRAND = "Lixi88"
-REG = "https://lixi88lucky.com?linkId=1111532"
-LOGINS = ["https://lxapp.xyz", "http://lixi88fpt.com", "http://lixi88asen.com"]
+REG = "https://lxapp.xyz?linkId=1111532"
+LOGINS = ["http://lixi88mb.com", "http://lixi88fpt.com", "http://lixi88pop.com"]
+TELE = "https://t.me/+UUUrRS-TeKFmMTg1"
 TODAY = datetime.date.today().isoformat()
 YEAR = datetime.date.today().year
 EXT = 'target="_blank" rel="nofollow sponsored noopener"'
@@ -104,6 +105,12 @@ def promo(name, href, alt=None, cls="", sizes="(max-width: 849px) 94vw, 1000px",
             f'{pic(name, sizes, t, "", lazy)}<span class="shine" aria-hidden="true"></span></a>')
 
 
+def tele_btn(label="Hỗ trợ khách hàng qua Telegram", cls=""):
+    return (f'<a class="button lx-tele {cls}" href="{TELE}" target="_blank" rel="nofollow noopener" aria-label="{label}">'
+            f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.4c.4-1.600-.6-2.200-1.700-1.800L1.300 8.500C-.2 9.100-.2 10 1 10.400l5.800 1.800L20.400 3.700c.6-.4 1.200-.2.700.2z"/></svg>'
+            f'<span>{label}</span></a>')
+
+
 def cta(**_):
     return ('<div class="promo-pair">' + promo("promo-88k", REG, sizes="(max-width: 849px) 94vw, 480px")
             + promo("promo-rut", LOGINS[0], sizes="(max-width: 849px) 94vw, 480px") + '</div>')
@@ -114,7 +121,7 @@ def cta_box(title, text):
 
 
 POST_ITEMS = [
-    ("register", "b-dang-ky", "Hướng dẫn đăng ký Lixi88 nhận +88K", "Các bước đăng ký tài khoản đơn giản, nhận hỗ trợ trực tiếp từ admin [...]"),
+    ("register", "b-dang-ky", "Hướng dẫn đăng ký Lixi88 nhận +188K", "Các bước đăng ký tài khoản đơn giản, nhận hỗ trợ trực tiếp từ admin [...]"),
     ("deposit", "b-nap-dau", "Hướng dẫn nạp tiền Lixi88 tặng 15%", "Các bước nạp an toàn, nhanh chóng cùng ưu đãi tặng 15% tiền nạp [...]"),
     ("withdraw", "b-ca-cao-boi", "Hướng dẫn rút tiền Lixi88 nhanh gọn", "Quy trình rút tiền rõ ràng từng bước, hỗ trợ rút 100% [...]"),
     ("about", "b-hero-pc", "Giới thiệu Lixi88 – nhà cái xổ số 3 miền", "Tổng quan nhà cái, dịch vụ chính và thế mạnh xổ số 3 miền [...]"),
@@ -246,7 +253,7 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
 <meta property="og:image" content="{url('/assets/og-image.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{BRAND} - Đăng ký +88K, tặng 15% tiền nạp">
+<meta property="og:image:alt" content="{BRAND} - Đăng ký +188K, tặng 15% tiền nạp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(og_title or title)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -304,7 +311,7 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
     <div class="col medium-4 small-12 large-4"><div class="col-inner"><div class="text">
      <h3><strong>TIN TỨC NHÀ CÁI</strong></h3>
      <ul>
-      <li><strong><a href="{PAGES['register']['path']}">Đăng ký +88K</a></strong></li>
+      <li><strong><a href="{PAGES['register']['path']}">Đăng ký +188K</a></strong></li>
       <li><strong><a href="{PAGES['deposit']['path']}">Nạp tiền tặng 15%</a></strong></li>
       <li><strong><a href="{PAGES['withdraw']['path']}">Hướng dẫn rút tiền</a></strong></li>
       <li><strong><a href="{PAGES['about']['path']}">Giới thiệu {BRAND}</a></strong></li>
@@ -312,6 +319,8 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
     <div class="col medium-4 small-12 large-4"><div class="col-inner"><div class="text">
      <h3><strong>ƯU ĐÃI HOT</strong></h3>
      {promo("promo-88k", REG, sizes="(max-width: 849px) 94vw, 360px")}
+     <h3 style="margin-top:14px"><strong>HỖ TRỢ KHÁCH HÀNG</strong></h3>
+     <p>{tele_btn("Chat Telegram với admin")}</p>
     </div></div></div>
    </div>
   </div>
@@ -327,6 +336,8 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
   <ul class="nav nav-sidebar nav-vertical nav-uppercase" data-tab="1">{nav_items(sidebar=True)}</ul>
  </div>
 </div>
+<a class="lx-tele-fab" href="{TELE}" target="_blank" rel="nofollow noopener" aria-label="Hỗ trợ khách hàng qua Telegram" title="Hỗ trợ khách hàng – Telegram">
+ <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.4c.4-1.600-.6-2.200-1.700-1.800L1.300 8.500C-.2 9.100-.2 10 1 10.400l5.800 1.800L20.400 3.700c.6-.4 1.200-.2.700.2z"/></svg><span>Hỗ trợ</span></a>
 <aside id="lx-bottom" class="lx-bottom" role="complementary" aria-label="Ưu đãi và link vào Lixi88">
  <div class="lx-bottom__list">
   {promo("promo-88k", LOGINS[0], cls="lx-bar", sizes="(max-width: 849px) 80vw, 360px", lazy=False)}
@@ -382,8 +393,8 @@ HOME_FAQ = [
      "Lixi88 là nhà cái cá cược trực tuyến tập trung mạnh vào xổ số 3 miền Bắc – Trung – Nam, bên cạnh tài xỉu, thể thao, casino live, game bài, bắn cá và đá gà. Nhà cái có giao diện đơn giản, khuyến mãi lớn và nạp rút nhanh."),
     ("Lixi88 có những trò chơi nào nổi bật?",
      "Thế mạnh lớn nhất là xổ số: xổ số truyền thống 3 miền, xổ số siêu tốc, xổ số livestream và xổ số VIP. Ngoài ra còn có mini game Tài Xỉu, games dân gian, cược thể thao, Casino Live, game bài (Poker...), bắn cá và đá gà."),
-    ("Làm thế nào để đăng ký tài khoản Lixi88 nhận +88K?",
-     'Bấm nút <strong>Đăng ký +88K</strong> trên trang này để mở link đăng ký chính thức, điền tên đăng nhập, mật khẩu và thông tin cần thiết rồi xác nhận. Đăng ký qua link này để được admin hỗ trợ trực tiếp. Xem chi tiết tại <a href="[[P_REG]]">hướng dẫn đăng ký Lixi88</a>.'),
+    ("Làm thế nào để đăng ký tài khoản Lixi88 nhận +188K?",
+     'Bấm nút <strong>Đăng ký +188K</strong> trên trang này để mở link đăng ký chính thức, điền tên đăng nhập, mật khẩu và thông tin cần thiết rồi xác nhận. Đăng ký qua link này để được admin hỗ trợ trực tiếp. Xem chi tiết tại <a href="[[P_REG]]">hướng dẫn đăng ký Lixi88</a>.'),
     ("Link đăng nhập Lixi88 nào là chính thức?",
      "Trang này cập nhật các banner ưu đãi và ô trò chơi dẫn tới link đăng nhập Lixi88 chính thức. Nếu một link bị chậm hoặc không vào được, bạn có thể thử banner hoặc ô game khác. Chỉ nên đăng nhập qua các link được cung cấp trên website này."),
     ("Nạp rút tại Lixi88 có nhanh không? Có tặng tiền nạp không?",
@@ -393,7 +404,7 @@ HOME_FAQ = [
 ]
 
 HOME_ARTICLE = tok("""
-<div class="intro-box"><p><a href="[[P_HOME]]"><strong>Lixi88</strong></a> là nhà cái cá cược trực tuyến hàng đầu Việt Nam, nổi bật với kho xổ số Bắc – Trung – Nam, mini game tài xỉu, cược thể thao, casino live, game bài, bắn cá và đá gà. Nhà cái có giao diện đơn giản, khuyến mãi lớn <mark>tặng 15% tiền nạp</mark>, nạp rút nhanh và cam kết bảo mật thông tin khách hàng. Đăng ký tài khoản qua banner chính thức để nhận <strong>+88K</strong> và được admin hỗ trợ trực tiếp.</p></div>
+<div class="intro-box"><p><a href="[[P_HOME]]"><strong>Lixi88</strong></a> là nhà cái cá cược trực tuyến hàng đầu Việt Nam, nổi bật với kho xổ số Bắc – Trung – Nam, mini game tài xỉu, cược thể thao, casino live, game bài, bắn cá và đá gà. Nhà cái có giao diện đơn giản, khuyến mãi lớn <mark>tặng 15% tiền nạp</mark>, nạp rút nhanh và cam kết bảo mật thông tin khách hàng. Đăng ký tài khoản qua banner chính thức để nhận <strong>+188K</strong> và được admin hỗ trợ trực tiếp.</p></div>
 {STATS}
 {G_UUDAI}
 
@@ -452,7 +463,7 @@ HOME_ARTICLE = tok("""
 <h2 id="tai-khoan">Tạo Tài Khoản, Đăng Nhập Lixi88 Đơn Giản</h2>
 <p>Để nhận được sự hỗ trợ trực tiếp từ admin, hãy đăng ký tài khoản chơi theo link chính thức. Quy trình chỉ gồm vài bước:</p>
 <ol>
-<li><strong>Bước 1:</strong> bấm vào banner <a href="[[REG]]" [[EXT]]><strong>Đăng ký +88K</strong></a> để mở trang đăng ký.</li>
+<li><strong>Bước 1:</strong> bấm vào banner <a href="[[REG]]" [[EXT]]><strong>Đăng ký +188K</strong></a> để mở trang đăng ký.</li>
 <li><strong>Bước 2:</strong> điền tên đăng nhập và mật khẩu đủ mạnh.</li>
 <li><strong>Bước 3:</strong> bổ sung họ tên, số điện thoại theo yêu cầu của biểu mẫu.</li>
 <li><strong>Bước 4:</strong> xác minh thông tin và xác nhận đăng ký.</li>
@@ -470,7 +481,7 @@ HOME_ARTICLE = tok("""
 
 {G_RUT}
 <h2 id="khuyen-mai">Khuyến Mãi Lixi88 – Tặng 15% Tiền Nạp</h2>
-<p>Lixi88 đang có ưu đãi <strong>tặng 15% tiền nạp</strong> cho thành viên. Ngoài ra, khi đăng ký qua nút <strong>Đăng ký +88K</strong> bạn sẽ được admin hỗ trợ trực tiếp trong quá trình tạo tài khoản. Điều kiện áp dụng, mức nạp tối thiểu và yêu cầu doanh thu (nếu có) cần được kiểm tra với admin trước khi tham gia.</p>
+<p>Lixi88 đang có ưu đãi <strong>tặng 15% tiền nạp</strong> cho thành viên. Ngoài ra, khi đăng ký qua nút <strong>Đăng ký +188K</strong> bạn sẽ được admin hỗ trợ trực tiếp trong quá trình tạo tài khoản. Điều kiện áp dụng, mức nạp tối thiểu và yêu cầu doanh thu (nếu có) cần được kiểm tra với admin trước khi tham gia.</p>
 
 {G_100K}
 <h2>Vì Sao Chọn Lixi88?</h2>
@@ -488,7 +499,7 @@ HOME_ARTICLE = tok("""
 
 HOME_STATS = (
     '<div class="stat-grid">'
-    f'<a class="stat" {go(REG)}><b>+88K</b><span>Đăng ký nhận ngay</span></a>'
+    f'<a class="stat" {go(REG)}><b>+188K</b><span>Đăng ký nhận ngay</span></a>'
     f'<a class="stat" {go(LOGINS[0])}><b>15%</b><span>Tặng tiền nạp</span></a>'
     f'<a class="stat" {go(LOGINS[1])}><b>100%</b><span>Hỗ trợ rút</span></a>'
     f'<a class="stat" {go(LOGINS[2])}><b>3 miền</b><span>Xổ số Bắc – Trung – Nam</span></a>'
@@ -504,8 +515,8 @@ HOME_ARTICLE = (HOME_ARTICLE.replace("{STATS}", HOME_STATS).replace("{GAMEGRID}"
                 .replace("{G_RUT}", promo("promo-rut", LOGINS[2], sizes="(max-width: 849px) 90vw, 560px"))
                 .replace("{G_100K}", promo("promo-100k", LOGINS[1], sizes="(max-width: 849px) 90vw, 560px")))
 
-HOME_TITLE = "LIXI88 | Đăng Ký +88K – Link Đăng Nhập Lixi88 Mới Nhất 2026"
-HOME_DESC = "Lixi88 – nhà cái mạnh về xổ số 3 miền Bắc Trung Nam, tặng 15% tiền nạp, nạp rút nhanh. Đăng ký +88K và cập nhật link đăng nhập Lixi88 mới nhất."
+HOME_TITLE = "LIXI88 | Đăng Ký +188K – Link Đăng Nhập Lixi88 Mới Nhất 2026"
+HOME_DESC = "Lixi88 – nhà cái mạnh về xổ số 3 miền Bắc Trung Nam, tặng 15% tiền nạp, nạp rút nhanh. Đăng ký +188K và cập nhật link đăng nhập Lixi88 mới nhất."
 
 def tile(img, alt, href, lazy=True):
     return (f'<div class="col medium-2 small-4 large-2"><div class="col-inner"><a class="tile-link" href="{href}" {EXT} aria-label="{alt}">'
@@ -517,7 +528,7 @@ def tile(img, alt, href, lazy=True):
 home_body = tok(f"""<div id="content" role="main" class="content-area">
  <div class="hero-full"><div class="hero-bg" aria-hidden="true"></div><a class="hero-link" href="[[REG]]" [[EXT]] aria-label="Đăng ký Lixi88 nhận ưu đãi"><picture>
   <source media="(max-width: 549px)" type="image/webp" srcset="{srcset("hero-mb")}" sizes="100vw" width="1254" height="1254">
-  <img fetchpriority="high" decoding="async" width="1783" height="882" src="/assets/img/hero-pc-1280.webp" srcset="{srcset("hero-pc")}" sizes="(max-width: 1200px) 100vw, 1180px" alt="Banner Lixi88 – nhà cái mạnh về xổ số Bắc Trung Nam, khuyến mãi lớn, tặng 15% tiền nạp, đăng ký +88K">
+  <img fetchpriority="high" decoding="async" width="1783" height="882" src="/assets/img/hero-pc-1280.webp" srcset="{srcset("hero-pc")}" sizes="(max-width: 1200px) 100vw, 1180px" alt="Banner Lixi88 – nhà cái mạnh về xổ số Bắc Trung Nam, khuyến mãi lớn, tặng 15% tiền nạp, đăng ký +188K">
  </picture><span class="shine" aria-hidden="true"></span></a></div>
  <div class="gap-element clearfix" style="display:block; height:auto;"></div>
  <div class="row"><div class="col small-12 large-12"><div class="col-inner">
@@ -525,7 +536,7 @@ home_body = tok(f"""<div id="content" role="main" class="content-area">
   <div class="row tile-row">
    {tile("xo-so", "Xổ số 3 miền Lixi88", LOGINS[0], False)}{tile("tai-xiu", "Tài xỉu Lixi88", LOGINS[1])}{tile("xoc-dia", "Xóc đĩa Lixi88", LOGINS[2])}{tile("bau-cua", "Bầu cua Lixi88", REG)}{tile("ban-ca", "Bắn cá Lixi88", LOGINS[0])}{tile("mini-game", "Mini game Lixi88", LOGINS[1])}
   </div>
-  <div class="container section-title-container"><h1 class="section-title section-title-center"><b></b><span class="section-title-main">LIXI88 | Top nhà cái uy tín hàng đầu Việt Nam | Đăng ký +88K</span><b></b></h1></div>
+  <div class="container section-title-container"><h1 class="section-title section-title-center"><b></b><span class="section-title-main">LIXI88 | Top nhà cái uy tín hàng đầu Việt Nam | Đăng ký +188K</span><b></b></h1></div>
  </div></div></div>
  <div class="row"><div class="col textabc small-12 large-12" tabindex="0" role="region" aria-label="Thông tin chi tiết về Lixi88"><div class="col-inner">{HOME_ARTICLE}</div></div></div>
  <section class="section" id="section_faq" style="padding-top:30px;padding-bottom:30px;">
@@ -599,7 +610,7 @@ about_content = tok("""
 <p>Để nhận được sự hỗ trợ trực tiếp từ admin, hãy đăng ký tài khoản chơi theo link chính thức của Lixi88. Xem thêm <a href="[[P_REG]]">hướng dẫn đăng ký</a>, <a href="[[P_DEP]]">hướng dẫn nạp tiền</a> và <a href="[[P_WD]]">hướng dẫn rút tiền</a>.</p>
 {CTA}
 <div class="note warn"><strong>CẢNH BÁO 18+:</strong> cá cược chỉ dành cho người từ 18 tuổi trở lên. Hãy chơi có trách nhiệm và tuân thủ pháp luật hiện hành.</div>
-""").replace("{CTA}", cta_box("Đăng ký Lixi88 ngay hôm nay", "Đăng ký qua link chính thức để nhận +88K và được admin hỗ trợ trực tiếp."))
+""").replace("{CTA}", cta_box("Đăng ký Lixi88 ngay hôm nay", "Đăng ký qua link chính thức để nhận +188K và được admin hỗ trợ trực tiếp."))
 
 write("gioi-thieu-lixi88/index.html", layout(
     "about", "Giới Thiệu Lixi88 – Nhà Cái Xổ Số 3 Miền Uy Tín Hàng Đầu",
@@ -665,9 +676,9 @@ reg_content = tok("""
 """).replace("{CTA0}", cta(label="Link đăng nhập Lixi88")).replace("{FORM_GUIDE}", FORM_GUIDE)
 
 write("dang-ky-lixi88/index.html", layout(
-    "register", "Hướng Dẫn Đăng Ký Lixi88 Nhận +88K Nhanh Chóng, Đơn Giản",
-    "Hướng dẫn đăng ký tài khoản Lixi88 từng bước, link đăng ký +88K và link đăng nhập trên điện thoại, máy tính. Được admin hỗ trợ trực tiếp.",
-    inner("register", "Hướng Dẫn Đăng Ký Lixi88 Nhận +88K Nhanh Chóng",
+    "register", "Hướng Dẫn Đăng Ký Lixi88 Nhận +188K Nhanh Chóng, Đơn Giản",
+    "Hướng dẫn đăng ký tài khoản Lixi88 từng bước, link đăng ký +188K và link đăng nhập trên điện thoại, máy tính. Được admin hỗ trợ trực tiếp.",
+    inner("register", "Hướng Dẫn Đăng Ký Lixi88 Nhận +188K Nhanh Chóng",
           "Tạo tài khoản Lixi88 chỉ với vài bước đơn giản và nhận hỗ trợ trực tiếp từ admin.", reg_content, "Hướng dẫn đăng ký"),
     crumbs=[("Hướng dẫn đăng ký", PAGES["register"]["path"])],
 ))
@@ -756,6 +767,10 @@ ct_content = tok("""
 <p>Để nhận được <strong>sự hỗ trợ trực tiếp từ admin</strong>, hãy đăng ký tài khoản chơi theo link chính thức của Lixi88. Admin sẽ hỗ trợ bạn về đăng ký, đăng nhập, nạp tiền, rút tiền và khuyến mãi.</p>
 {CTA0}
 
+<h2>Kênh Hỗ Trợ Khách Hàng Qua Telegram</h2>
+<p>Cần hỗ trợ nhanh? Tham gia nhóm Telegram chính thức để được admin giải đáp về đăng ký, đăng nhập, nạp – rút và khuyến mãi.</p>
+<p class="lx-tele-wrap">{TELE_BTN}</p>
+
 <h2>Khi Nào Nên Liên Hệ Admin?</h2>
 <ul>
 <li>Không đăng nhập được hoặc quên mật khẩu.</li>
@@ -775,7 +790,7 @@ ct_content = tok("""
 
 <h2>Tham Khảo Thêm</h2>
 <p>Xem <a href="[[P_REG]]">hướng dẫn đăng ký</a>, <a href="[[P_DEP]]">hướng dẫn nạp tiền</a> và <a href="[[P_WD]]">hướng dẫn rút tiền</a> để tự xử lý nhanh những vấn đề thường gặp.</p>
-""").replace("{CTA0}", cta(label="Link đăng nhập Lixi88"))
+""").replace("{CTA0}", cta(label="Link đăng nhập Lixi88")).replace("{TELE_BTN}", tele_btn("Chat Telegram – Hỗ trợ khách hàng"))
 
 write("lien-he-lixi88/index.html", layout(
     "contact", "Liên Hệ Lixi88 – Hỗ Trợ Trực Tiếp Từ Admin",

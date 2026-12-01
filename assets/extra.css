@@ -179,3 +179,14 @@ body.lx-nobar { padding-bottom: 0; }
 .form-guide__cta{text-align:center;margin:.8em 0 1.4em}
 @media (max-width:849px){.form-guide{grid-template-columns:1fr}.pin--img{width:20px;height:20px;font-size:11px;border-width:1.5px}}
 @media (prefers-reduced-motion:reduce){.pin--img{animation:none}}
+
+/* ===== Telegram hỗ trợ khách hàng ===== */
+.lx-tele{display:inline-flex!important;align-items:center;gap:8px;background:linear-gradient(180deg,#34b4ee,#1c8fd1)!important;color:#fff!important;border-radius:999px!important;padding:0 20px!important;margin:0!important;font-weight:700;text-transform:none;transition:transform .2s,box-shadow .2s,filter .2s}
+.lx-tele:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 6px 16px rgba(28,143,209,.45)}
+.lx-tele-wrap{text-align:center;margin:.6em 0 1.2em}
+.lx-tele-fab{position:fixed;left:14px;bottom:92px;z-index:90;display:flex;align-items:center;gap:6px;height:48px;padding:0 16px 0 12px;border-radius:999px;background:linear-gradient(180deg,#34b4ee,#1c8fd1);color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:lxPulseB 2.4s ease-in-out infinite;transition:transform .2s}
+.lx-tele-fab:hover{transform:scale(1.06);color:#fff}
+@keyframes lxPulseB{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 0 rgba(52,180,238,.6)}50%{box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 10px rgba(52,180,238,0)}}
+body.lx-nobar .lx-tele-fab{bottom:20px}
+@media (max-width:849px){.lx-tele-fab{bottom:76px;left:10px;height:42px;padding:0 12px 0 10px;font-size:13px}.lx-tele-fab svg{width:22px;height:22px}body.lx-nobar .lx-tele-fab{bottom:16px}}
+@media (prefers-reduced-motion:reduce){.lx-tele-fab{animation:none}}
