@@ -65,7 +65,7 @@ TODAY_D = datetime.date.today()
 
 
 # ---- ảnh responsive: /assets/img/<tên>-<rộng>.webp (tạo bởi script resize, xem HINH-ANH.md)
-IMG = {'hero-pc': (1783, 882, [640, 960, 1280, 1783]), 'hero-mb': (1254, 1254, [480, 750, 1254]), 'b-dang-ky': (1774, 887, [400, 800, 1200, 1774]), 'b-nap-dau': (1774, 887, [400, 800, 1200, 1774]), 'b-xo-so': (1774, 887, [400, 800, 1200, 1774]), 'b-ca-cao-boi': (1774, 887, [400, 800, 1200, 1774]), 'b-hero-pc': (1783, 882, [400, 800, 1200, 1783]), "promo-100k": (1600, 256, [480, 800, 1200, 1600]), "promo-rut": (1120, 174, [480, 800, 1120]), "promo-88k": (1127, 200, [480, 800, 1127]), "promo-uu-dai": (1774, 887, [400, 800, 1200, 1774])}
+IMG = {'hero-pc': (1783, 882, [640, 960, 1280, 1783]), 'hero-mb': (1254, 1254, [480, 750, 1254]), 'b-dang-ky': (1774, 887, [400, 800, 1200, 1774]), 'b-nap-dau': (1774, 887, [400, 800, 1200, 1774]), 'b-xo-so': (1774, 887, [400, 800, 1200, 1774]), 'b-ca-cao-boi': (1774, 887, [400, 800, 1200, 1774]), 'b-hero-pc': (1783, 882, [400, 800, 1200, 1783]), "promo-100k": (1600, 256, [480, 800, 1200, 1600]), "promo-rut": (1120, 174, [480, 800, 1120]), "promo-88k": (1127, 200, [480, 800, 1127]), "promo-uu-dai": (1774, 887, [400, 800, 1200, 1774]), "form-dang-ky": (821, 563, [480, 821])}
 ALT = {
     "b-dang-ky": "Khuyến mãi đăng ký Lixi88 nhận +188K cho người mới tham gia",
     "b-nap-dau": "Khuyến mãi nạp đầu Lixi88 tặng thưởng đến 18.888.888 VND",
@@ -75,6 +75,7 @@ ALT = {
     "promo-100k": "Lixi88 miễn phí tân thủ 100K – tham gia ngay, nhận ưu đãi lớn",
     "promo-rut": "Lixi88 hỗ trợ rút tiền 100% – game bài, thể thao, casino",
     "promo-88k": "Ưu đãi tân thủ Lixi88 – tặng tân thủ 88K",
+    "form-dang-ky": "Giao diện form đăng ký tài khoản Lixi88: số điện thoại, tên đăng nhập, mật khẩu đăng nhập, mật khẩu rút tiền, mã giới thiệu 1111532 và nút Đăng Ký",
     "promo-uu-dai": "Ưu đãi hấp dẫn tại Lixi88: thưởng nạp đầu, thưởng thể thao tuần, thưởng slot và bắn cá, hoàn trả định kỳ, quyền lợi VIP",
 }
 
@@ -212,12 +213,11 @@ def layout(key, title, desc, body, schema_extra=None, crumbs=None, og_title=None
             f'<link rel="preload" as="image" imagesrcset="{srcset("hero-pc")}" imagesizes="(max-width: 1100px) 100vw, 1080px" type="image/webp" media="(min-width: 550px)" fetchpriority="high">\n'
         )
 
-    hdr_btns = (
-        f'<li class="html header-button-1"><div class="header-button"><a rel="nofollow sponsored noopener" target="_blank" href="{REG}" '
-        f'class="button success is-large" style="border-radius:15px;"><span>Đăng Ký +88K</span></a></div></li>'
-        f'<li class="html header-button-2"><div class="header-button"><a rel="nofollow sponsored noopener" target="_blank" href="{LOGINS[0]}" '
-        f'class="button success is-large" style="border-radius:15px;"><span>Đăng Nhập</span></a></div></li>'
-    )
+    def _hb(i, href, label, extra=""):
+        return (f'<li class="html header-button-{i}"><div class="header-button"><a rel="nofollow sponsored noopener" target="_blank" href="{href}" '
+                f'class="button success is-large lx-hbtn{extra}" style="border-radius:15px;"><span>{label}</span></a></div></li>')
+    hdr_btns = (_hb(1, REG, "Đăng Ký +188K", " lx-hbtn--reg")
+                + "".join(_hb(i + 2, LOGINS[i], f"Đăng Nhập {i + 1}") for i in range(3)))
     foot_links = "".join(
         f'<div class="ux-menu-link flex menu-item"><a class="ux-menu-link__link flex" href="{p["path"]}"><span class="ux-menu-link__text">'
         f'{p["nav"] if k != "home" else "Trang chủ Lixi88"}</span></a></div>' for k, p in PAGES.items()
@@ -609,21 +609,44 @@ write("gioi-thieu-lixi88/index.html", layout(
     crumbs=[("Giới thiệu Lixi88", PAGES["about"]["path"])],
 ))
 
+
+# ---- hình form đăng ký + chú thích đánh số (vị trí theo % của ảnh 821x563)
+_PINS = [(1, 26.6, "Số điện thoại", "Nhập SĐT của bạn (đầu +84). Nhớ số này để lấy lại mật khẩu khi quên."),
+         (2, 38.0, "Tên đăng nhập", "Đặt tên tài khoản dễ nhớ, chưa ai dùng."),
+         (3, 49.4, "Mật khẩu đăng nhập", "Tạo mật khẩu đủ mạnh, dùng để vào chơi."),
+         (4, 60.7, "Mật khẩu rút tiền", "Mật khẩu riêng dùng khi rút tiền – không nên trùng mật khẩu đăng nhập."),
+         (5, 72.0, "Mã giới thiệu", "Đã điền sẵn 1111532 (mã của admin). Giữ nguyên để được hỗ trợ."),
+         (6, 83.5, "Nút Đăng Ký", "Kiểm tra lại thông tin rồi bấm Đăng Ký để hoàn tất.")]
+FORM_GUIDE = (
+    '<div class="form-guide"><a class="form-guide__img promo-card" href="' + REG + '" ' + EXT + ' aria-label="Mở form đăng ký Lixi88">'
+    '<img src="/assets/img/form-dang-ky-821.webp" srcset="/assets/img/form-dang-ky-480.webp 480w, /assets/img/form-dang-ky-821.webp 821w" '
+    'sizes="(max-width: 849px) 94vw, 520px" width="821" height="563" alt="' + esc(ALT["form-dang-ky"]) + '" loading="lazy" decoding="async">'
+    + "".join(f'<span class="pin pin--img{" pin--btn" if n == 6 else ""}" style="top:{y}%">{n}</span>' for n, y, *_ in _PINS)
+    + '<span class="shine" aria-hidden="true"></span></a>'
+    '<ol class="form-guide__list">'
+    + "".join(f'<li><span class="pin{" pin--btn" if n == 6 else ""}">{n}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for n, y, t, d in _PINS)
+    + '</ol></div>'
+    '<p class="form-guide__cta"><a class="button success is-large lx-hbtn lx-hbtn--reg" href="' + REG + '" ' + EXT + '><span>Đăng Ký +188K Ngay</span></a></p>'
+)
+
 # ================================================================= REGISTER
 reg_content = tok("""
 <h2>Link Đăng Ký Và Link Chơi Lixi88</h2>
 <p>Hãy đăng ký tài khoản theo link chính thức bên dưới để được admin hỗ trợ trực tiếp. Sau khi đăng ký, bạn có thể vào chơi trên <strong>điện thoại</strong> hoặc <strong>máy tính</strong> qua một trong các link đăng nhập.</p>
 {CTA0}
+
+<h2>Xem Trước Form Đăng Ký Lixi88 (Có Chú Thích Từng Ô)</h2>
+<p>Khi bấm vào nút <strong>Đăng ký +188K</strong>, cửa sổ đăng ký sẽ hiện ra như hình dưới. Chỉ cần điền lần lượt <strong>5 ô</strong> theo số thứ tự từ <span class="pin">1</span> đến <span class="pin">5</span> rồi bấm nút <span class="pin pin--btn">6</span> <strong>Đăng Ký</strong> là xong.</p>
+{FORM_GUIDE}
+<div class="note">💡 <strong>Mẹo nhỏ:</strong> ô <strong>Mã giới thiệu</strong> đã được điền sẵn là <strong>1111532</strong> (mã của admin). Bạn không cần sửa để được admin hỗ trợ trực tiếp.</div>
 <div class="note warn">Chỉ đăng ký và đăng nhập qua các link trên website này. Không nhập mật khẩu hoặc mã OTP trên những đường dẫn không rõ nguồn gốc.</div>
 
-<h2>Hướng Dẫn Đăng Ký Tài Khoản Lixi88 Trong 6 Bước</h2>
+<h2>Tóm Tắt Các Bước Đăng Ký Tài Khoản Lixi88</h2>
 <ol class="steps">
-<li><strong>Bước 1 – Mở link đăng ký:</strong> bấm vào banner <a href="[[REG]]" [[EXT]]>Đăng ký +88K</a> để mở trang đăng ký chính thức của Lixi88.</li>
-<li><strong>Bước 2 – Tạo tên đăng nhập:</strong> điền tên tài khoản theo định dạng cho phép, tránh trùng với tài khoản đã tồn tại.</li>
-<li><strong>Bước 3 – Thiết lập mật khẩu:</strong> tạo mật khẩu đủ mạnh, không dùng chung với tài khoản khác và nhập lại để xác nhận.</li>
-<li><strong>Bước 4 – Bổ sung thông tin:</strong> nhập họ tên, số điện thoại tại các trường bắt buộc. Thông tin cần chính xác để thuận tiện khi nạp, rút.</li>
-<li><strong>Bước 5 – Xác minh:</strong> kiểm tra lại thông tin, đọc điều khoản và hoàn thành mã xác thực nếu có.</li>
-<li><strong>Bước 6 – Hoàn tất:</strong> nhấn xác nhận đăng ký, đăng nhập vào tài khoản và liên hệ admin để được hỗ trợ.</li>
+<li><strong>Bước 1 – Mở form:</strong> bấm banner <a href="[[REG]]" [[EXT]]>Đăng ký +188K</a> để mở cửa sổ đăng ký chính thức.</li>
+<li><strong>Bước 2 – Điền thông tin:</strong> nhập số điện thoại, tên đăng nhập, mật khẩu đăng nhập và mật khẩu rút tiền (xem hình có chú thích ở trên).</li>
+<li><strong>Bước 3 – Kiểm tra mã giới thiệu:</strong> giữ nguyên mã <strong>1111532</strong> đã điền sẵn.</li>
+<li><strong>Bước 4 – Hoàn tất:</strong> bấm nút <strong>Đăng Ký</strong>, sau đó đăng nhập và liên hệ admin nếu cần hỗ trợ.</li>
 </ol>
 
 <h2>Hướng Dẫn Đăng Nhập Lixi88</h2>
@@ -639,7 +662,7 @@ reg_content = tok("""
 
 <h2>Sau Khi Đăng Ký</h2>
 <p>Bạn có thể tìm hiểu tiếp <a href="[[P_DEP]]">cách nạp tiền</a> để nhận ưu đãi tặng 15% tiền nạp và <a href="[[P_WD]]">cách rút tiền</a> khi cần.</p>
-""").replace("{CTA0}", cta(label="Link đăng nhập Lixi88"))
+""").replace("{CTA0}", cta(label="Link đăng nhập Lixi88")).replace("{FORM_GUIDE}", FORM_GUIDE)
 
 write("dang-ky-lixi88/index.html", layout(
     "register", "Hướng Dẫn Đăng Ký Lixi88 Nhận +88K Nhanh Chóng, Đơn Giản",
